@@ -27,4 +27,23 @@ plateau_init([
 initPlateau :-
     retractall(plateau_courant(_)), % On supprime le vieux plateau
     plateau_init(A), % On récupère le plateau initi'al
-    assert(plateau_courant(A)). % On ajoute le plateau comme plateau actuel
+    assert(plateau_courant(A)). % On ajoute le plateau comme plateau actuel% Affichage du plateau de jeu avec la fonction récursive afficheLignes
+
+% Affichage récurive du plateau de jeu : on affiche chaque ligne du plateau
+affichePlateau :-
+    plateau_courant(P),
+    affichePlateau(P).
+affichePlateau([]) :-  writeln('------------------').
+affichePlateau([T|Q]) :-
+    writeln('------------------'), % On affiche la ligne de séparation
+    afficheLigne(T), % On affiche la tête ou ligne courante
+    affichePlateau(Q).   % On affiche le reste du plateau (appel récursif)
+
+afficheLigne([]) :- writeln('|').
+afficheLigne([T|Q]) :-
+    write('|'), afficheCase(T), % On affiche la case courante
+    afficheLigne(Q).            % On affiche le reste de la ligne (appel récursif)
+
+afficheCase(vide) :- write(' ').  % Symbole pour une case vide
+afficheCase(blanc) :- write('O').  % Symbole pour une case blanche
+afficheCase(noir) :- write('X'). % Symbole pour une case noire
