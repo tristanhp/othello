@@ -33,9 +33,9 @@ initPlateau :-
 affichePlateau :-
     plateau_courant(P),
     affichePlateau(P).
-affichePlateau([]) :-  writeln('------------------').
+affichePlateau([]) :- writeln('---------------------------------').
 affichePlateau([T|Q]) :-
-    writeln('------------------'), % On affiche la ligne de séparation
+    writeln('---------------------------------'), % On affiche la ligne de séparation
     afficheLigne(T), % On affiche la tête ou ligne courante
     affichePlateau(Q).   % On affiche le reste du plateau (appel récursif)
 
@@ -44,6 +44,6 @@ afficheLigne([T|Q]) :-
     write('|'), afficheCase(T), % On affiche la case courante
     afficheLigne(Q).            % On affiche le reste de la ligne (appel récursif)
 
-afficheCase(vide) :- write(' ').  % Symbole pour une case vide
-afficheCase(blanc) :- write('O').  % Symbole pour une case blanche
-afficheCase(noir) :- write('X'). % Symbole pour une case noire
+afficheCase(vide) :- write('   ').  % Symbole pour une case vide
+afficheCase(blanc) :- write(' O ').  % Symbole pour une case blanche
+afficheCase(noir) :- write(' X '). % Symbole pour une case noire
