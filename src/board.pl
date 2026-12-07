@@ -32,9 +32,9 @@ initPlateau :-
 % Lecture du plateau courant à la position (X,Y) : on récupère la ligne Y, puis la case X de cette ligne
 lireCase(X,Y,Case) :-
     plateau_courant(P), % On récupère le plateau courant
-    nth1(Y,P,Ligne), % On récupère la ligne Y du plateau
-    nth1(X,Ligne,Case). % On récupère la case X de la ligne Y
-
+    nth1(X,P,Ligne), % On récupère la ligne X du plateau
+    nth1(Y,Ligne,Case). % On récupère la case Y de la ligne X
+    
 ecrireCase(X, Y, Couleur) :-
     plateau_courant(P),
     nth1(X, P, Ligne, ResteLignes),               % retire la ligne X
