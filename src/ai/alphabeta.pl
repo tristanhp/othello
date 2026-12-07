@@ -9,7 +9,6 @@
 ]).
 
 :- use_module('../rules').
-:- use_module('../heuristics').
 
 % Permet de passer n'importe quel prédicat heuristique d'arité 3
 % (ex: heuristique_pions, heuristics:heuristique_positionnelle)
@@ -17,18 +16,14 @@
 :- meta_predicate alphabeta(+, +, +, +, +, +, 3, -, -).
 
 %%%%%%%% INTERFACE AVEC RULES.PL %%%%%%%%
-% Adapte uniquement ces 2 appels aux noms exacts de vos prédicats dans rules.pl :
+% Un coup est un couple (Ligne, Colonne), comme dans rules.pl.
+% adversaire/2 vient aussi de rules.pl.
 
 get_coups_legaux(Plateau, Joueur, Coups) :-
-    coups_valides(Plateau, Joueur, Coups).
+    coupsPossibles(Plateau, Joueur, Coups).
 
-appliquer_coup(Plateau, Coup, Joueur, NouveauPlateau) :-
-    jouer_coup(Plateau, Coup, Joueur, NouveauPlateau).
-
-%%%%%%%% UTILITAIRES %%%%%%%%
-
-adversaire(noir, blanc).
-adversaire(blanc, noir).
+appliquer_coup(Plateau, (L, C), Joueur, NouveauPlateau) :-
+    jouerCoup(Plateau, Joueur, L, C, NouveauPlateau).
 
 %%%%%%%% POINT D'ENTRÉE DE L'IA %%%%%%%%
 
@@ -37,7 +32,8 @@ adversaire(blanc, noir).
 choisirCoupAlphaBeta(Plateau, Joueur, Profondeur, Heuristique, MeilleurCoup) :-
     Alpha is -1000000,
     Beta is 1000000,
-    alphabeta(Plateau, Profondeur, Alpha, Beta, Joueur, Joueur, Heuristique, MeilleurCoup, _Score),
+    Prof is max(1, Profondeur),     % Au moins 1 niveau, sinon aucun coup n'est choisi
+    alphabeta(Plateau, Prof, Alpha, Beta, Joueur, Joueur, Heuristique, MeilleurCoup, _Score),
     !.
 
 %%%%%%%% ALGORITHME MINIMAX AVEC ÉLAGAGE ALPHA-BÊTA %%%%%%%%
