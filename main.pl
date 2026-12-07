@@ -1,12 +1,8 @@
-/*  Othello en Prolog — point d'entrée
-
-    Charge l'ensemble des modules du projet (via load.pl).
-    Exécuté en script (swipl main.pl), affiche « setup OK ».
-*/
+/* Othello en Prolog - point d'entree */
 
 :- initialization(main, main).
 
 :- ensure_loaded(load).
 
 main :-
-    format("setup OK~n").
+    game:jouerPartie.

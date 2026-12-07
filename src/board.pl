@@ -4,7 +4,7 @@
     plateau initial, lecture/écriture d'une case, affichage texte.
 */
 
-:- module(board, [initPlateau/0, plateau_courant/1, lireCase/3, ecrireCase/3]).
+:- module(board, [plateau_init/1, initPlateau/0, plateau_courant/1, lireCase/3, ecrireCase/3]).
 
 :- dynamic plateau_courant/1. % On rend le plateau dynamique pour pouvoir le modifier au cours du jeu 
 

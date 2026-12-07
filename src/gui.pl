@@ -3,13 +3,18 @@
     Affichage du plateau et saisie des coups du joueur humain.
 */
 
-:- module(gui, [affichePlateau/0]).
+:- module(gui, [affichePlateau/0, affichePlateau/1]).
+
+:- use_module(board, [plateau_courant/1]).
 
 % Affichage récurive du plateau de jeu : on affiche chaque ligne du plateau
 affichePlateau :-
     plateau_courant(P),
+    affichePlateau(P).
+
+affichePlateau(P) :-
     writeln('    1   2   3   4   5   6   7   8'), % On affiche les numéros de colonnes
-    affichePlateau(P,1).
+    affichePlateau(P, 1).
 affichePlateau([], _) :- writeln('  ---------------------------------').
 affichePlateau([T|Q],N) :-
     writeln('  ---------------------------------'), % On affiche la ligne de séparation
