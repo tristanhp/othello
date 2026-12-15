@@ -109,6 +109,18 @@ test(profondeur_minimale, Coup == Coup1) :-
     choisirCoupMinimax(P, noir, 0, heuristics:evaluer, Coup),
     choisirCoupMinimax(P, noir, 1, heuristics:evaluer, Coup1).
 
+% Adaptateur pour game.pl : le coup rendu est dans la liste des coups légaux.
+test(adaptateur_game, [true(memberchk(Coup, Coups)), nondet]) :-
+    depart(P),
+    coupsPossibles(P, noir, Coups),
+    ai_minimax(P, noir, Coups, Coup).
+
+% Via la vraie boucle de jeu : une partie complète IA minimax contre IA minimax.
+test(partie_complete, [true(memberchk(Gagnant, [noir, blanc, egalite])), nondet]) :-
+    with_output_to(string(_),
+                   game:jouerPartie(ia(ai_minimax), ia(ai_minimax),
+                                    resultat(Gagnant, _, _))).
+
 % Aucun coup légal : choisirCoupMinimax échoue (la passe est gérée par game.pl).
 test(sans_coup, fail) :-
     plateau([1-1-noir], P),

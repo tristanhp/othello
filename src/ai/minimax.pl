@@ -5,14 +5,29 @@
     et l'heuristique est un prédicat Heuristique(+Plateau, +Joueur, -Score).
 */
 
-:- module(ai_minimax, [choisirCoupMinimax/5]).
+:- module(ai_minimax, [ai_minimax/4, choisirCoupMinimax/5]).
 
 :- use_module('../rules').
+:- use_module('../heuristics').
 
 % Permet de passer n'importe quel prédicat heuristique d'arité 3
 % (ex: heuristics:evaluer)
 :- meta_predicate choisirCoupMinimax(+, +, +, 3, -).
 :- meta_predicate valeur(+, +, +, +, 3, -).
+
+% Profondeur de recherche utilisée quand game.pl appelle ai_minimax/4.
+profondeurDefaut(3).
+
+%!  ai_minimax(+Plateau, +Joueur, +Coups, -Coup) is semidet.
+%
+%   Adaptateur pour game.pl (ia(ai_minimax)) : Coup est choisi parmi les
+%   coups légaux Coups de Joueur, avec la profondeur par défaut et
+%   l'heuristique heuristics:evaluer.
+
+ai_minimax(Plateau, Joueur, Coups, Coup) :-
+    profondeurDefaut(Profondeur),
+    choisirCoupMinimax(Plateau, Joueur, Profondeur, heuristics:evaluer, Coup),
+    memberchk(Coup, Coups).
 
 %!  choisirCoupMinimax(+Plateau, +Joueur, +Profondeur, :Heuristique, -Coup) is semidet.
 %
