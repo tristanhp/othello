@@ -1,8 +1,8 @@
 /*  Tests de l'IA minimax
 
     Les tests utilisent les vraies règles (rules.pl) sur de petits plateaux
-    construits à la main avec plateau/2. Un plateau est décrit par la liste
-    de ses pions L-C-Couleur ; toutes les autres cases sont vides.
+    construits à la main avec plateau/2 (voir plateaux.pl). Un plateau est
+    décrit par la liste de ses pions L-C-Couleur ; les autres cases sont vides.
 */
 
 :- module(test_ai_minimax, []).
@@ -11,32 +11,7 @@
 :- use_module('../src/rules').
 :- use_module('../src/heuristics').
 :- use_module('../src/ai/minimax').
-
-%!  plateau(+Pions, -Plateau) is det.
-%
-%   Plateau 8x8 contenant les pions L-C-Couleur de Pions, le reste vide.
-
-plateau(Pions, Plateau) :-
-    numlist(1, 8, Indices),
-    findall(Ligne,
-            (   member(L, Indices),
-                findall(Case,
-                        (   member(C, Indices),
-                            (   memberchk(L-C-Couleur, Pions)
-                            ->  Case = Couleur
-                            ;   Case = vide
-                            )
-                        ),
-                        Ligne)
-            ),
-            Plateau).
-
-%!  depart(-Plateau) is det.
-%
-%   Plateau de départ d'Othello.
-
-depart(P) :-
-    plateau([4-4-noir, 4-5-blanc, 5-4-blanc, 5-5-noir], P).
+:- use_module(plateaux).
 
 :- begin_tests(ai_minimax).
 
