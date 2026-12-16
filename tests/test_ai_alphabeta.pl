@@ -115,9 +115,9 @@ test(sans_coup, fail) :-
     plateau([1-1-noir], P),
     choisirCoupAlphaBeta(P, noir, 2, heuristics:evaluer, _).
 
-% Même valeur que minimax sur des positions variées, avec les deux heuristiques.
+% Même valeur que minimax sur des positions variées, avec trois heuristiques.
 test(meme_valeur_positions_variees,
-     [forall((member(H, [evaluer, evaluerComplet]), between(1, 5, G), member(T, [12, 30, 50]))),
+     [forall((member(H, [evaluer, evaluerGrille, evaluerComplet]), between(1, 5, G), member(T, [12, 30, 50]))),
       VAB =:= VMM]) :-
     tournament:ouverture(G, T, P, J),
     ai_alphabeta:valeur(P, J, J, 2, -inf, inf, heuristics:H, VAB),

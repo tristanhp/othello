@@ -30,17 +30,19 @@
 %!  ia(?Nom, ?Strategie) is nondet.
 %
 %   Nom désigne Strategie (arité 4, voir tournament.pl). Le chiffre final est
-%   la profondeur de recherche.
+%   la profondeur de recherche. Sauf minimax3, toutes utilisent alpha-bêta et
+%   leur nom est celui de l'heuristique (phases = heuristics:evaluer).
 
 ia(aleatoire,  ai_random:ai_random).
-ia(minimax3,   bench:chercher(minimax, 3, evaluer)).
-ia(alphabeta1, bench:chercher(alphabeta, 1, evaluer)).
-ia(alphabeta2, bench:chercher(alphabeta, 2, evaluer)).
-ia(alphabeta3, bench:chercher(alphabeta, 3, evaluer)).
-ia(alphabeta4, bench:chercher(alphabeta, 4, evaluer)).
+ia(minimax3,   bench:chercher(minimax, 3, evaluerGrille)).
+ia(grille1,    bench:chercher(alphabeta, 1, evaluerGrille)).
+ia(grille2,    bench:chercher(alphabeta, 2, evaluerGrille)).
+ia(grille3,    bench:chercher(alphabeta, 3, evaluerGrille)).
+ia(grille4,    bench:chercher(alphabeta, 4, evaluerGrille)).
 ia(materiel3,  bench:chercher(alphabeta, 3, evaluerMateriel)).
 ia(coins3,     bench:chercher(alphabeta, 3, evaluerAvec(0, oui))).
 ia(mobilite3,  bench:chercher(alphabeta, 3, evaluerAvec(10, non))).
+ia(phases3,    bench:chercher(alphabeta, 3, evaluer)).
 ia(complet3,   bench:chercher(alphabeta, 3, evaluerComplet)).
 
 chercher(minimax, Prof, H, Plateau, Joueur, _, Coup) :-
@@ -54,16 +56,18 @@ main([demo]) :-
     !,                              % coupure verte : les commandes s'excluent
     numlist(1, 3, Graines),
     titre("Cout d'un coup (9 positions)"),
-    tableauCout([minimax-evaluer-3, alphabeta-evaluer-3, alphabeta-evaluerComplet-3],
+    tableauCout([minimax-evaluerGrille-3, alphabeta-evaluerGrille-3,
+                 alphabeta-evaluer-3, alphabeta-evaluerComplet-3],
                 Graines, _),
     titre("Duels (20 parties chacun)"),
-    tableauDuels([alphabeta3-aleatoire, alphabeta3-alphabeta1,
-                  complet3-alphabeta3], 101, 110, _).
+    tableauDuels([grille3-aleatoire, grille3-grille1,
+                  phases3-grille3, complet3-grille3, complet3-phases3], 101, 110, _).
 main([complet]) :-
     !,                              % coupure verte
     numlist(1, 5, Graines),
     titre("Cout d'un coup selon la profondeur (15 positions)"),
-    tableauCout([minimax-evaluer-4, alphabeta-evaluer-5, alphabeta-evaluerComplet-4],
+    tableauCout([minimax-evaluerGrille-4, alphabeta-evaluerGrille-5,
+                 alphabeta-evaluer-4, alphabeta-evaluerComplet-4],
                 Graines, Couts),
     enregistrer('cout_profondeur.csv', Couts),
     titre("Cout d'un coup selon le moment de la partie (alpha-beta, profondeur 3)"),
@@ -73,12 +77,13 @@ main([complet]) :-
     tableauEvaluation(Graines, Evaluations),
     enregistrer('cout_evaluation.csv', Evaluations),
     titre("Duels (100 parties chacun)"),
-    tableauDuels([alphabeta1-aleatoire, alphabeta3-aleatoire, materiel3-aleatoire,
+    tableauDuels([grille1-aleatoire, grille3-aleatoire, materiel3-aleatoire,
                   complet3-aleatoire,
-                  alphabeta2-alphabeta1, alphabeta3-alphabeta2, alphabeta4-alphabeta3,
-                  minimax3-alphabeta3, alphabeta3-materiel3,
-                  coins3-alphabeta3, mobilite3-alphabeta3, complet3-alphabeta3,
-                  complet3-alphabeta4], 101, 150, Duels),
+                  grille2-grille1, grille3-grille2, grille4-grille3,
+                  minimax3-grille3, grille3-materiel3,
+                  coins3-grille3, mobilite3-grille3, complet3-grille3,
+                  complet3-grille4, phases3-aleatoire, phases3-grille3,
+                  phases3-grille4, complet3-phases3], 101, 150, Duels),
     enregistrer('duels.csv', Duels).
 main([partie, IA1, IA2 | Nombres]) :-
     !,                              % coupure verte
@@ -136,7 +141,7 @@ tableauPhases(Graines, [ligne(moment, tours_joues, coups_legaux, evaluations, ms
                 sum_list(Nbs, Somme),
                 length(Nbs, Nb),
                 Coups is Somme / float(Nb),
-                maplist(coutRecherche(alphabeta, 3, heuristics:evaluer), Positions, Couts),
+                maplist(coutRecherche(alphabeta, 3, heuristics:evaluerGrille), Positions, Couts),
                 coutMoyen(Couts, cout(N, Ms), MsMax),
                 format("~w~t~12|~t~d~8+~t~1f~14+~t~0f~14+~t~1f~12+~t~1f~12+~n",
                        [Nom, Tours, Coups, N, Ms, MsMax]),
@@ -153,7 +158,7 @@ nbCoups(Plateau-Joueur, N) :-
 tableauEvaluation(Graines, [ligne(operation, microsecondes)|Lignes]) :-
     echantillon(Graines, Positions),
     findall(ligne(Nom, Us),
-            (   member(Nom, [evaluer, finPartie, evaluerComplet, evaluerMateriel]),
+            (   member(Nom, [evaluerGrille, finPartie, evaluer, evaluerComplet, evaluerMateriel]),
                 maplist(tempsOperation(Nom), Positions, Temps),
                 sum_list(Temps, Somme),
                 length(Temps, Nb),
