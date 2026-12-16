@@ -36,4 +36,36 @@ test(fin_partie_gagnee) :-
     VN =:= 640000,                      % 10000 * (64 - 0)
     VB =:= -640000.
 
+% Les heuristiques sont à somme nulle : ce que gagne l'un, l'autre le perd.
+test(somme_nulle, [forall((member(H, [evaluer, evaluerMateriel, evaluerComplet]),
+                           between(1, 5, G), member(T, [10, 30, 60]))),
+                   VN =:= -VB]) :-
+    tournament:ouverture(G, T, P, _),
+    call(heuristics:H, P, noir, VN),
+    call(heuristics:H, P, blanc, VB).
+
+% Sans mobilité ni coins, la variante redonne exactement evaluer/3.
+test(variante_neutre, [forall((between(1, 5, G), member(T, [10, 30, 60]))), V1 =:= V2]) :-
+    tournament:ouverture(G, T, P, J),
+    heuristics:evaluer(P, J, V1),
+    heuristics:evaluerAvec(0, non, P, J, V2).
+
+% Le poids de mobilité multiplie la différence du nombre de coups
+% (ici noir a 1 coup, blanc 0).
+test(mobilite, V1 - V0 =:= 10) :-
+    plateaux:plateau([4-1-noir, 4-2-blanc], P),
+    heuristics:evaluerAvec(0, non, P, noir, V0),
+    heuristics:evaluerAvec(10, non, P, noir, V1).
+
+% Coin pris : la case voisine n'est plus pénalisée (-150). Coin libre : elle
+% le reste.
+test(coin_pris, V1 - V0 =:= 150) :-
+    plateaux:plateau([1-1-noir, 1-2-noir, 4-4-noir, 4-5-blanc], P),
+    heuristics:evaluerAvec(0, non, P, noir, V0),
+    heuristics:evaluerAvec(0, oui, P, noir, V1).
+test(coin_libre, V1 =:= V0) :-
+    plateaux:plateau([1-2-noir, 4-4-noir, 4-5-blanc], P),
+    heuristics:evaluerAvec(0, non, P, noir, V0),
+    heuristics:evaluerAvec(0, oui, P, noir, V1).
+
 :- end_tests(heuristics).

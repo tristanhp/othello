@@ -11,7 +11,7 @@
 :- begin_tests(setup).
 
 test(modules_charges) :-
-    forall(member(M, [board, rules, game, heuristics, tournament, gui,
+    forall(member(M, [board, rules, game, heuristics, tournament, mesures, gui,
                       ai_random, ai_minimax, ai_alphabeta]),
            current_module(M)).
 

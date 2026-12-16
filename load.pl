@@ -12,6 +12,7 @@
 :- use_module(project(src/game)).
 :- use_module(project(src/heuristics)).
 :- use_module(project(src/tournament)).
+:- use_module(project(src/mesures)).
 :- use_module(project(src/gui)).
 :- use_module(project(src/ai/random)).
 :- use_module(project(src/ai/minimax)).

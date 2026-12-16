@@ -14,7 +14,12 @@ entre elles par des tournois.
 ```bash
 make run    # lance main.pl
 make test   # lance les tests plunit (tests/test_*.pl)
+make bench  # démo chiffrée des IA (environ 35 s)
 ```
+
+`make bench-complet` refait toutes les mesures (plusieurs minutes) et
+`make bench-resultats` affiche les dernières enregistrées. L'analyse est dans
+[docs/analyse_ia.md](docs/analyse_ia.md).
 
 ## Architecture prévue
 
@@ -27,11 +32,17 @@ src/
   game.pl            boucle de jeu, alternance des joueurs
   heuristics.pl      fonctions d'évaluation (matériel, mobilité, coins…)
   tournament.pl      parties IA contre IA et statistiques
+  mesures.pl         temps de calcul et positions évaluées
   gui.pl             affichage et saisie pour le joueur humain
   ai/
     random.pl        IA aléatoire (référence)
     minimax.pl       minimax à profondeur limitée
     alphabeta.pl     minimax avec élagage alpha-bêta
+bench/
+  bench.pl           banc d'essai (make bench, make bench-complet)
+  resultats/         mesures enregistrées (CSV)
+docs/
+  analyse_ia.md      analyse des résultats, faiblesses, améliorations
 tests/
   run_tests.pl       lanceur des tests (make test)
   test_*.pl          tests plunit

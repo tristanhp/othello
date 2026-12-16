@@ -8,7 +8,7 @@
     explorées.
 */
 
-:- module(ai_alphabeta, [ai_alphabeta/4, choisirCoupAlphaBeta/5]).
+:- module(ai_alphabeta, [ai_alphabeta/4, ai_alphabeta_complet/4, choisirCoupAlphaBeta/5]).
 
 :- use_module('../rules').
 :- use_module('../heuristics').
@@ -33,6 +33,16 @@ profondeurDefaut(3).
 ai_alphabeta(Plateau, Joueur, Coups, Coup) :-
     profondeurDefaut(Profondeur),
     choisirCoupAlphaBeta(Plateau, Joueur, Profondeur, heuristics:evaluer, Coup),
+    memberchk(Coup, Coups).
+
+%!  ai_alphabeta_complet(+Plateau, +Joueur, +Coups, -Coup) is semidet.
+%
+%   Comme ai_alphabeta/4, mais avec l'heuristique heuristics:evaluerComplet
+%   (position, mobilité et coins).
+
+ai_alphabeta_complet(Plateau, Joueur, Coups, Coup) :-
+    profondeurDefaut(Profondeur),
+    choisirCoupAlphaBeta(Plateau, Joueur, Profondeur, heuristics:evaluerComplet, Coup),
     memberchk(Coup, Coups).
 
 %!  choisirCoupAlphaBeta(+Plateau, +Joueur, +Profondeur, :Heuristique, -Coup) is semidet.

@@ -1,0 +1,14 @@
+algo,heuristique,profondeur,evaluations,ms_moyen,ms_max
+minimax,evaluer,1,9.2,2.0,3.6
+minimax,evaluer,2,81.5,17.7,42.1
+minimax,evaluer,3,866.4,183.9,633.6
+minimax,evaluer,4,8821.1,1855.1,7147.5
+alphabeta,evaluer,1,9.2,1.9,3.4
+alphabeta,evaluer,2,48.1,10.5,25.0
+alphabeta,evaluer,3,351.3,74.4,248.0
+alphabeta,evaluer,4,1761.2,397.6,1683.1
+alphabeta,evaluer,5,11374.7,2444.4,10803.1
+alphabeta,evaluerComplet,1,9.2,3.5,6.2
+alphabeta,evaluerComplet,2,46.5,17.2,43.9
+alphabeta,evaluerComplet,3,323.1,119.3,408.8
+alphabeta,evaluerComplet,4,1453.5,555.8,2229.4

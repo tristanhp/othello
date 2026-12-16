@@ -19,7 +19,7 @@ lancerMode("1") :-
     game:jouerPartie.
 lancerMode("2") :-
     afficherChoixIA,
-    lireChoix(["1", "2", "3"], ChoixIA),
+    lireChoix(["1", "2", "3", "4"], ChoixIA),
     strategieIA(ChoixIA, Strategie),
     writeln("Vous jouez noir ; l'IA joue blanc."),
     game:jouerPartie(humain, ia(Strategie), _).
@@ -29,11 +29,13 @@ afficherChoixIA :-
     writeln("Choisissez l'algorithme de l'IA :"),
     writeln("1. Aleatoire"),
     writeln("2. Minimax"),
-    writeln("3. Alpha-beta").
+    writeln("3. Alpha-beta"),
+    writeln("4. Alpha-beta, heuristique complete").
 
 strategieIA("1", ai_random).
 strategieIA("2", ai_minimax).
 strategieIA("3", ai_alphabeta).
+strategieIA("4", ai_alphabeta_complet).
 
 lireChoix(ChoixValides, Choix) :-
     write("> "),
