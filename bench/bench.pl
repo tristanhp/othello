@@ -1,6 +1,7 @@
 /*  Banc d'essai des IA
 
     swipl bench/bench.pl demo      mesures et duels rapides, en direct
+    swipl bench/bench.pl cout      mesures de temps seules, enregistrées en CSV
     swipl bench/bench.pl complet   toutes les mesures, enregistrées en CSV
                                    dans bench/resultats/
 
@@ -62,7 +63,7 @@ main([demo]) :-
     titre("Duels (20 parties chacun)"),
     tableauDuels([grille3-aleatoire, grille3-grille1,
                   phases3-grille3, complet3-grille3, complet3-phases3], 101, 110, _).
-main([complet]) :-
+main([cout]) :-
     !,                              % coupure verte
     numlist(1, 5, Graines),
     titre("Cout d'un coup selon la profondeur (15 positions)"),
@@ -75,7 +76,10 @@ main([complet]) :-
     enregistrer('cout_phase.csv', Phases),
     titre("Cout d'une evaluation"),
     tableauEvaluation(Graines, Evaluations),
-    enregistrer('cout_evaluation.csv', Evaluations),
+    enregistrer('cout_evaluation.csv', Evaluations).
+main([complet]) :-
+    !,                              % coupure verte
+    main([cout]),
     titre("Duels (100 parties chacun)"),
     tableauDuels([grille1-aleatoire, grille3-aleatoire, materiel3-aleatoire,
                   complet3-aleatoire,
@@ -90,7 +94,7 @@ main([partie, IA1, IA2 | Nombres]) :-
     maplist(atom_number, Nombres, [Premiere, Derniere, Reste, Pas]),
     jouerPart(IA1, IA2, Premiere, Derniere, Reste, Pas).
 main(_) :-
-    format(user_error, "Usage : swipl bench/bench.pl demo|complet~n", []),
+    format(user_error, "Usage : swipl bench/bench.pl demo|cout|complet~n", []),
     halt(2).
 
 titre(Texte) :-

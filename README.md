@@ -14,7 +14,7 @@ entre elles par des tournois.
 ```bash
 make run    # lance main.pl
 make test   # lance les tests plunit (tests/test_*.pl)
-make bench  # démo chiffrée des IA (environ 35 s)
+make bench  # démo chiffrée des IA (environ 2 min)
 ```
 
 `make bench-complet` refait toutes les mesures (plusieurs minutes) et
