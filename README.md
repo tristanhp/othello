@@ -21,6 +21,17 @@ make bench  # démo chiffrée des IA (environ 2 min)
 `make bench-resultats` affiche les dernières enregistrées. L'analyse est dans
 [docs/analyse_ia.md](docs/analyse_ia.md).
 
+### Menu de jeu
+
+`make run` demande qui joue noir (joueur A) puis blanc (joueur B) : humain,
+IA aléatoire, minimax ou alpha-bêta. Pour minimax et alpha-bêta, on choisit
+ensuite l'heuristique et la profondeur (1 à 5). Un humain saisit ses coups
+sous la forme `ligne,colonne`, par exemple `3,5`.
+
+Quand deux IA s'affrontent, on peut enchaîner les coups ou attendre Entrée
+après chacun. À la profondeur 4, minimax peut mettre une dizaine de secondes
+par coup ; alpha-bêta répond en une seconde environ.
+
 ## Architecture prévue
 
 ```
@@ -33,6 +44,7 @@ src/
   heuristics.pl      fonctions d'évaluation (matériel, mobilité, coins…)
   tournament.pl      parties IA contre IA et statistiques
   mesures.pl         temps de calcul et positions évaluées
+  menu.pl            choix des joueurs, de l'heuristique et de la profondeur
   gui.pl             affichage et saisie pour le joueur humain
   ai/
     random.pl        IA aléatoire (référence)

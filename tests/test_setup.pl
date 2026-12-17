@@ -12,7 +12,7 @@
 
 test(modules_charges) :-
     forall(member(M, [board, rules, game, heuristics, tournament, mesures, gui,
-                      ai_random, ai_minimax, ai_alphabeta]),
+                      ai_random, ai_minimax, ai_alphabeta, menu]),
            current_module(M)).
 
 test(arithmetique) :-

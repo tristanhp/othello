@@ -17,3 +17,4 @@
 :- use_module(project(src/ai/random)).
 :- use_module(project(src/ai/minimax)).
 :- use_module(project(src/ai/alphabeta)).
+:- use_module(project(src/menu)).
