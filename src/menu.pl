@@ -142,9 +142,9 @@ jouerIA(IA, Rythme, Plateau, Joueur, Coups, Coup) :-
     statistics(walltime, [Debut, _]),
     once(coupIA(IA, Plateau, Joueur, Coups, Coup)),
     statistics(walltime, [Fin, _]),
-    Secondes is (Fin - Debut) / 1000,
+    Duree is Fin - Debut,
     Coup = (Ligne, Colonne),
-    format("~w joue ~d,~d (~2f s)~n", [Joueur, Ligne, Colonne, Secondes]),
+    format("~w joue ~d,~d (~d ms)~n", [Joueur, Ligne, Colonne, Duree]),
     (   Rythme == pas_a_pas
     ->  lireLigne("Entrée pour continuer ", _)
     ;   true
